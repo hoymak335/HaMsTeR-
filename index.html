@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>HaMsTeR(:</title>
+  <link rel="icon" type="image/png" href="hamster.png">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+
+      background: linear-gradient(
+        270deg,
+        red, orange, yellow, green, cyan, blue, violet
+      );
+      background-size: 1400% 1400%;
+      animation: rainbow 15s ease infinite;
+    }
+
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      margin: 20px 0;
+      text-align: center;
+      font-size: 64px;
+      color: white;
+      text-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+
+    /* 🐹 ХОМЯК */
+    .hamster {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+    }
+
+    .hamster img {
+      width: 160px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .hamster img:hover {
+      transform: scale(1.08);
+    }
+
+    /* 🎵 КНОПКА МУЗЫКИ */
+    #music-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+
+      padding: 18px 30px;
+      font-size: 20px;
+      font-weight: bold;
+
+      border: none;
+      border-radius: 18px;
+
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    #music-btn:hover {
+      transform: scale(1.08);
+      background: rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Welcome to HaMsTeR(: !</h1>
+
+  <a class="hamster"
+     href="https://t.me/kanalhomyaka335"
+     target="_blank">
+    <img src="hamster.png" alt="Hamster">
+  </a>
+
+  <button id="music-btn">▶ Включить музыку</button>
+
+  <audio id="bg-music" loop>
+    <source src="Hampton_the_Hampster_-_The_Hampsterdance_Song_(SkySound.cc).mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById("bg-music");
+    const btn = document.getElementById("music-btn");
+
+    music.volume = 0.4;
+
+    btn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        btn.textContent = "⏸ Выключить музыку";
+      } else {
+        music.pause();
+        btn.textContent = "▶ Включить музыку";
+      }
+    });
+  </script>
+
+</body>
+</html>
